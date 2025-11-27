@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agricultural Monitoring Robot</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot me-2"></i>RaGeb
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mechanism">Mechanism</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#readings">Readings</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container d-flex align-items-center justify-content-center h-100">
+            <div class="text-center fade-in-animation">
+                <h1 class="display-3 fw-bold text-white mb-4">
+                    <i class="fas fa-leaf me-3"></i>Smart Agricultural Monitoring Robot
+                </h1>
+                <p class="lead text-light mb-5 hero-description">
+                    The intelligent solution for real-time soil and environmental monitoring. 
+                    Our robot collects comprehensive data to optimize your farming operations.
+                </p>
+                <button class="btn btn-success btn-lg scroll-to-dashboard">
+                    <i class="fas fa-chart-line me-2"></i>View Live Dashboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-works" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-in-animation">
+                <i class="fas fa-cogs me-2"></i>How It Works
+            </h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4 slide-up-animation">
+                    <div class="how-works-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <h5>Data Collection</h5>
+                        <p>The robot collects soil moisture, humidity, fertility (TDS), pH level, temperature, and weather status using advanced sensors.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 slide-up-animation">
+                    <div class="how-works-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h5>Wireless Transmission</h5>
+                        <p>Data is sent wirelessly via ESP32/ESP8266 Wi-Fi module, ensuring real-time connectivity and reliable communication.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 slide-up-animation">
+                    <div class="how-works-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h5>Live Dashboard</h5>
+                        <p>View all sensor data live on this responsive dashboard, accessible from any device, anytime, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Mechanism Section -->
+    <section id="mechanism" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-in-animation">
+                <i class="fas fa-microchip me-2"></i>Robot Components
+            </h2>
+            <div class="row">
+                <!-- Soil Moisture Sensor -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <h5>Soil Moisture Sensor</h5>
+                        <p class="text-muted small">Capacitive Soil Moisture Sensor V2</p>
+                        <p>Precisely measures soil water content without corrosion. Provides accurate readings for optimal irrigation control.</p>
+                    </div>
+                </div>
+
+                <!-- TDS Sensor -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h5>Soil Fertility Sensor</h5>
+                        <p class="text-muted small">TDS Sensor V1.0</p>
+                        <p>Measures Total Dissolved Solids (ppm) in soil solution. Determines nutrient availability and fertilizer requirements.</p>
+                    </div>
+                </div>
+
+                <!-- pH Sensor -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h5>Soil pH Sensor</h5>
+                        <p class="text-muted small">Analog pH Sensor</p>
+                        <p>Detects soil acidity/alkalinity levels. Essential for nutrient uptake optimization and crop selection.</p>
+                    </div>
+                </div>
+
+                <!-- Temperature & Humidity -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h5>Temperature & Humidity Sensor</h5>
+                        <p class="text-muted small">DHT22 / AM2320</p>
+                        <p>Monitors ambient temperature and humidity. Critical for disease prevention and climate adaptation strategies.</p>
+                    </div>
+                </div>
+
+                <!-- Wi-Fi Module -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h5>Wi-Fi Module</h5>
+                        <p class="text-muted small">ESP32/ESP8266</p>
+                        <p>Processes sensor data and transmits wirelessly to the server. Features built-in processing and low power consumption.</p>
+                    </div>
+                </div>
+
+                <!-- Power & Motor -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="component-card">
+                        <div class="component-image">
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                        <h5>Power & Control System</h5>
+                        <p class="text-muted small">Lipo Battery + Motor Driver</p>
+                        <p>Reliable power management with rechargeable LiPo battery. Motor driver enables autonomous movement and operation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section id="dashboard" class="py-5 bg-gradient">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-in-animation">
+                <i class="fas fa-chart-line me-2"></i>Live Dashboard
+            </h2>
+            <div class="row">
+                <!-- Soil Moisture Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card soil-moisture-card">
+                        <div class="card-icon">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <h6 class="card-label">Soil Moisture</h6>
+                        <div class="sensor-reading">
+                            <span id="moisture-value" class="digital-number">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div id="moisture-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Last: <span id="moisture-time">--</span></small>
+                    </div>
+                </div>
+
+                <!-- Soil Humidity Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card soil-humidity-card">
+                        <div class="card-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h6 class="card-label">Soil Humidity</h6>
+                        <div class="sensor-reading">
+                            <span id="humidity-value" class="digital-number">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div id="humidity-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Last: <span id="humidity-time">--</span></small>
+                    </div>
+                </div>
+
+                <!-- Soil pH Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card soil-ph-card">
+                        <div class="card-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h6 class="card-label">Soil pH</h6>
+                        <div class="sensor-reading">
+                            <span id="ph-value" class="digital-number">--</span>
+                            <span class="unit"></span>
+                        </div>
+                        <div class="ph-scale">
+                            <small>Acidic ← • → Alkaline</small>
+                        </div>
+                        <small class="text-muted">Last: <span id="ph-time">--</span></small>
+                    </div>
+                </div>
+
+                <!-- TDS Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card tds-card">
+                        <div class="card-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h6 class="card-label">Soil Fertility (TDS)</h6>
+                        <div class="sensor-reading">
+                            <span id="tds-value" class="digital-number">--</span>
+                            <span class="unit">ppm</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div id="tds-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Last: <span id="tds-time">--</span></small>
+                    </div>
+                </div>
+
+                <!-- Temperature Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card temperature-card">
+                        <div class="card-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <h6 class="card-label">Temperature</h6>
+                        <div class="sensor-reading">
+                            <span id="temp-value" class="digital-number">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div id="temp-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Last: <span id="temp-time">--</span></small>
+                    </div>
+                </div>
+
+                <!-- Weather Humidity Card -->
+                <div class="col-lg-4 col-md-6 mb-4 slide-up-animation">
+                    <div class="dashboard-card weather-card">
+                        <div class="card-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h6 class="card-label">Ambient Humidity</h6>
+                        <div class="sensor-reading">
+                            <span id="weather-value" class="digital-number">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div id="weather-bar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Last: <span id="weather-time">--</span></small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refresh Info -->
+            <div class="text-center mt-5">
+                <p class="text-muted">
+                    <i class="fas fa-sync-alt me-2" id="refresh-icon"></i>
+                    Dashboard updates every 10 minutes
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Readings Table Section -->
+    <section id="readings" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-in-animation">
+                <i class="fas fa-table me-2"></i>Latest Sensor Readings
+            </h2>
+            <div class="table-responsive fade-in-animation">
+                <table class="table table-hover readings-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="fas fa-clock me-2"></i>Timestamp</th>
+                            <th><i class="fas fa-droplet me-2"></i>Soil Moisture (%)</th>
+                            <th><i class="fas fa-water me-2"></i>Soil Humidity (%)</th>
+                            <th><i class="fas fa-flask me-2"></i>pH Level</th>
+                            <th><i class="fas fa-vial me-2"></i>TDS (ppm)</th>
+                            <th><i class="fas fa-thermometer-half me-2"></i>Temperature (°C)</th>
+                            <th><i class="fas fa-cloud me-2"></i>Humidity (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="readings-tbody">
+                        <tr class="loading-row">
+                            <td colspan="7" class="text-center text-muted">
+                                <i class="fas fa-spinner fa-spin me-2"></i>Loading readings...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Auto-refreshes every 10 minutes. Last refresh: <span id="last-refresh">--</span>
+                </small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-robot me-2"></i>AgriBot Dashboard</h5>
+                    <p class="text-muted">Smart Agricultural Monitoring Solution</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Features</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li><i class="fas fa-check me-2"></i>Real-time Monitoring</li>
+                        <li><i class="fas fa-check me-2"></i>Wireless Data Transfer</li>
+                        <li><i class="fas fa-check me-2"></i>Responsive Design</li>
+                        <li><i class="fas fa-check me-2"></i>Live Dashboard</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Sensors Monitored</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li><i class="fas fa-leaf me-2"></i>Soil Moisture & Humidity</li>
+                        <li><i class="fas fa-droplet me-2"></i>Soil pH & Fertility</li>
+                        <li><i class="fas fa-thermometer me-2"></i>Temperature & Weather</li>
+                        <li><i class="fas fa-wifi me-2"></i>Wi-Fi Connectivity</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center text-muted small">
+                <p>&copy; 2025 Smart Agricultural Monitoring Robot Project | Powered by Bootstrap 5</p>
+                <p>Connect your ESP32/ESP8266 module and watch real-time data flow live</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
